@@ -37,7 +37,7 @@ Gem::Specification.new do |spec|
 
   # Runtime dependencies
   spec.add_dependency 'ferrum', '~> 0.17'
-  spec.add_dependency 'mcp', '~> 0.9'
+  spec.add_dependency 'mcp', '>= 0.9', '< 2.0'
 
   # Development dependencies
   spec.add_development_dependency 'rake'
