@@ -36,7 +36,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   # Runtime dependencies
-  spec.add_dependency 'ferrum', '~> 0.17'
+  spec.add_dependency 'ferrum', '~> 0.17', '< 0.22'
   spec.add_dependency 'mcp', '>= 0.9', '< 2.0'
 
   # Development dependencies
