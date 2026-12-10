@@ -152,7 +152,7 @@ module Crucible
                         body = page.at_css('body')
                         body ? body.text : ''
                       else
-                        page.body
+                        page.html
                       end
 
             MCP::Tool::Response.new([{ type: 'text', text: content || '' }])
@@ -296,7 +296,7 @@ module Crucible
           ) do |session: 'default', **|
             page = sessions.page(session)
 
-            MCP::Tool::Response.new([{ type: 'text', text: page.current_url }])
+            MCP::Tool::Response.new([{ type: 'text', text: page.url }])
           rescue Ferrum::Error => e
             MCP::Tool::Response.new([{ type: 'text', text: "Get URL failed: #{e.message}" }], error: true)
           end
@@ -319,7 +319,7 @@ module Crucible
           ) do |session: 'default', **|
             page = sessions.page(session)
 
-            MCP::Tool::Response.new([{ type: 'text', text: page.current_title || '' }])
+            MCP::Tool::Response.new([{ type: 'text', text: page.title || '' }])
           rescue Ferrum::Error => e
             MCP::Tool::Response.new([{ type: 'text', text: "Get title failed: #{e.message}" }], error: true)
           end

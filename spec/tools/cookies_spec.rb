@@ -52,7 +52,7 @@ RSpec.describe Crucible::Tools::Cookies do
                       httponly?: false,
                       samesite: 'Lax',
                       expires: nil)
-      allow(cookies).to receive(:all).and_return({ 'session_id' => cookie })
+      allow(cookies).to receive(:map) { |&block| [cookie].map(&block) }
 
       result = call_tool(tool)
 
@@ -158,7 +158,7 @@ RSpec.describe Crucible::Tools::Cookies do
     end
 
     it 'clears specific cookie by name' do
-      allow(page).to receive(:current_url).and_return('https://example.com/page')
+      allow(page).to receive(:url).and_return('https://example.com/page')
       allow(cookies).to receive(:remove)
 
       result = call_tool(tool, name: 'session_id')
