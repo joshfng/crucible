@@ -56,14 +56,7 @@ module Crucible
 
             raise ElementNotFoundError, "Element not found: #{selector}" unless element
 
-            # Ferrum uses mode: for click type - :left, :right, or :double
-            mode = if count == 2
-                     :double
-                   else
-                     button.to_sym
-                   end
-
-            element.click(mode: mode)
+            element.click(button: button.to_sym, count: count)
 
             MCP::Tool::Response.new([{ type: 'text', text: "Clicked: #{selector}" }])
           rescue ElementNotFoundError => e
@@ -290,7 +283,7 @@ module Crucible
               element = page.at_css(selector)
               raise ElementNotFoundError, "Element not found: #{selector}" unless element
 
-              element.scroll_into_view
+              element.scroll
               MCP::Tool::Response.new([{ type: 'text', text: "Scrolled into view: #{selector}" }])
             else
               # Scroll by coordinates or direction

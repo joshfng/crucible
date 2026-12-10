@@ -50,7 +50,7 @@ RSpec.describe Crucible::Tools::Interaction do
       result = call_tool(tool, selector: '#btn')
 
       expect(result.content.first[:text]).to include('Clicked')
-      expect(element).to have_received(:click).with(mode: :left)
+      expect(element).to have_received(:click).with(button: :left, count: 1)
     end
 
     it 'supports double click' do
@@ -59,7 +59,7 @@ RSpec.describe Crucible::Tools::Interaction do
 
       call_tool(tool, selector: '#btn', count: 2)
 
-      expect(element).to have_received(:click).with(mode: :double)
+      expect(element).to have_received(:click).with(button: :left, count: 2)
     end
 
     it 'returns error when element not found' do
@@ -160,12 +160,12 @@ RSpec.describe Crucible::Tools::Interaction do
 
     it 'scrolls element into view' do
       allow(page).to receive(:at_css).and_return(element)
-      allow(element).to receive(:scroll_into_view)
+      allow(element).to receive(:scroll)
 
       result = call_tool(tool, selector: '#target')
 
       expect(result.content.first[:text]).to include('Scrolled into view')
-      expect(element).to have_received(:scroll_into_view)
+      expect(element).to have_received(:scroll)
     end
 
     it 'scrolls by direction' do

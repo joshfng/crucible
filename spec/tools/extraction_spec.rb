@@ -81,7 +81,7 @@ RSpec.describe Crucible::Tools::Extraction do
     end
 
     it 'gets full page HTML' do
-      allow(page).to receive(:body).and_return('<html><body>Hello</body></html>')
+      allow(page).to receive(:html).and_return('<html><body>Hello</body></html>')
 
       result = call_tool(tool)
 
@@ -175,7 +175,7 @@ RSpec.describe Crucible::Tools::Extraction do
     subject(:tool) { described_class.tools(session_manager, config).find { |t| t.name_value == 'get_url' } }
 
     it 'returns current URL' do
-      allow(page).to receive(:current_url).and_return('https://example.com/page')
+      allow(page).to receive(:url).and_return('https://example.com/page')
 
       result = call_tool(tool)
 
@@ -187,7 +187,7 @@ RSpec.describe Crucible::Tools::Extraction do
     subject(:tool) { described_class.tools(session_manager, config).find { |t| t.name_value == 'get_title' } }
 
     it 'returns page title' do
-      allow(page).to receive(:current_title).and_return('Example Page')
+      allow(page).to receive(:title).and_return('Example Page')
 
       result = call_tool(tool)
 
@@ -195,7 +195,7 @@ RSpec.describe Crucible::Tools::Extraction do
     end
 
     it 'returns empty string for nil title' do
-      allow(page).to receive(:current_title).and_return(nil)
+      allow(page).to receive(:title).and_return(nil)
 
       result = call_tool(tool)
 

@@ -57,7 +57,7 @@ module Crucible
                         cookie = page.cookies[name]
                         cookie ? [to_hash.call(cookie)] : []
                       else
-                        page.cookies.all.values.map { |c| to_hash.call(c) }
+                        page.cookies.map { |c| to_hash.call(c) }
                       end
 
             MCP::Tool::Response.new([{ type: 'text', text: JSON.pretty_generate(cookies) }])
@@ -155,7 +155,7 @@ module Crucible
               expires = cookie[:expires] || cookie['expires']
               cookie_opts[:expires] = expires if expires
 
-              page.cookies.set(**cookie_opts)
+              page.cookies.set(cookie_opts)
             end
 
             MCP::Tool::Response.new([{ type: 'text', text: "Set #{cookies.size} cookie(s)" }])
@@ -187,7 +187,7 @@ module Crucible
 
             if name
               # Ferrum requires domain or url to remove a specific cookie
-              url = page.current_url
+              url = page.url
               page.cookies.remove(name: name, url: url)
               MCP::Tool::Response.new([{ type: 'text', text: "Cleared cookie: #{name}" }])
             else
